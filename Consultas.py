@@ -1,3 +1,4 @@
+import psycopg2
 from Inicializacoes import conecta_bd, cursor_bd
 
 def c1(cursor, conexao):

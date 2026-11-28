@@ -1,4 +1,5 @@
 from Inicializacoes import conecta_bd, cursor_bd
+import psycopg2
 
 
 def cria_tabelas(cursor, conexao):
