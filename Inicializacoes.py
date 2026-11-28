@@ -22,7 +22,12 @@ def cursor_bd(conexao):
         print(f"Erro ao criar o cursor: {e}")
         return None
 
-def fechar_conexao():
+
+conexao = conecta_bd()
+cursor = cursor_bd(conexao)
+
+
+def fechar_conexao(janela):
     cursor.close()
     conexao.close()
     janela.destroy()
