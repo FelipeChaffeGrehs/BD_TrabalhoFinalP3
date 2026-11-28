@@ -21,3 +21,8 @@ def cursor_bd(conexao):
     except Exception as e:
         print(f"Erro ao criar o cursor: {e}")
         return None
+
+def fechar_conexao():
+    cursor.close()
+    conexao.close()
+    janela.destroy()
