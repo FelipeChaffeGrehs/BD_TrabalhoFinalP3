@@ -1,7 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 import psycopg2
-from Inicializacoes import conecta_bd, cursor_bd
 from Consultas import *
 
 def interface_usuario():

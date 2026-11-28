@@ -1,5 +1,6 @@
 from Inicializacoes import *
 import psycopg2
+import tkinter as tk
 
 def mostra_resultado(titulo, linhas):
     for item in tabela.get_children():

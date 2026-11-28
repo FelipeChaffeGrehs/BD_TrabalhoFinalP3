@@ -1,5 +1,4 @@
 import psycopg2
-from Inicializacoes import conecta_bd, cursor_bd
 from tkinter import messagebox
 from Visualizacao import mostra_resultado
 

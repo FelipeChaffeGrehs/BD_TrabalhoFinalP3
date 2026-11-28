@@ -1,5 +1,5 @@
 import psycopg2
-from Inicializacoes import conecta_bd, cursor_bd
+
 
 def conecta_bd():
     try:

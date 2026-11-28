@@ -1,6 +1,6 @@
 import psycopg2
 from Execucao import executar
-from Inicializacoes import conecta_bd, cursor_bd
+
 
 def c1():
 

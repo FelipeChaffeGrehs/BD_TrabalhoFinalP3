@@ -46,6 +46,20 @@ def cria_tabelas(cursor, conexao):
             id_titulo INT NOT NULL PRIMARY KEY,
             nome VARCHAR(150) NOT NULL,
             sinopse TEXT NOT NULL,
-            ano_lancamento INT NOT NULL CHECK (ano_lancamento > 1888)
+            ano_lancamento INT NOT NULL CHECK (ano_lancamento > 1888),
+            classificacao_etaria INT NOT NULL CHECK (classificacao_etaria IN (0, 10, 12, 14, 16, 18)),
+            duracao_minutos INT NOT NULL CHECK (duracao_minutos > 0)
+        );
+        CREATE VIEW VISUALIZACAO_AGREGADA AS
+            SELECT h.id_historico, h.data_hora_inicio, h.segundos_assistidos, h.concluido,
+                p.id_perfil, p.nome_perfil,
+                u.nome_titular, u.status_assinatura, u.id_plano,
+                t.id_titulo, t.nome AS nome_titulo
+            FROM HISTORICO_VISUALIZACAO h
+            JOIN PERFIL  p ON p.id_perfil  = h.id_perfil
+            JOIN USUARIO u ON u.id_usuario = p.id_usuario
+            JOIN TITULO  t ON t.id_titulo  = h.id_titulo;
+        );
+
         """);
-    cursor.commit()
+    conexao.commit()
