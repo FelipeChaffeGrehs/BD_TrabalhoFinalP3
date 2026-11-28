@@ -47,3 +47,4 @@ def cria_tabelas(cursor, conexao):
             sinopse TEXT NOT NULL,
             ano_lancamento INT NOT NULL CHECK (ano_lancamento > 1888)
         """);
+    cursor.commit()
