@@ -1,8 +1,10 @@
-from Inicializacoes import *
-import psycopg2
+# Visualizacao.py
 import tkinter as tk
+from Inicializacoes import cursor
 
-def mostra_resultado(titulo, linhas):
+tabela = None   # a Interface define este valor ao criar a janela
+
+def mostra_resultado():
     for item in tabela.get_children():
         tabela.delete(item)
 
@@ -15,4 +17,3 @@ def mostra_resultado(titulo, linhas):
 
     for linha in cursor.fetchall():
         tabela.insert("", tk.END, values=linha)
-

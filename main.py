@@ -1,9 +1,9 @@
-import psycopg2
-from Inicializacoes import conecta_bd, cursor_bd
+# main.py
+from Inicializacoes import conexao
 from Interface import interface_usuario
 
-conexao = conecta_bd()
-cursor = cursor_bd(conexao)
+if conexao is None:
+    raise SystemExit("Não foi possível conectar ao banco.")
 
-interface_usuario()
-
+janela = interface_usuario()
+janela.mainloop()

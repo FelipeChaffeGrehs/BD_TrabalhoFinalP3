@@ -1,5 +1,6 @@
 import psycopg2
 from tkinter import messagebox
+from Inicializacoes import conexao, cursor
 from Visualizacao import mostra_resultado
 
 
