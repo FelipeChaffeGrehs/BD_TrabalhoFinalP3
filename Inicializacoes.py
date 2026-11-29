@@ -5,9 +5,10 @@ def conecta_bd():
     try:
         conexao = psycopg2.connect(
             host="localhost",
+            port="5433",
             database="Netflinston",
-            user="5432",
-            password="123"
+            user="postgres",
+            password="teste"
         )
         return conexao
     except Exception as e:

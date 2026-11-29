@@ -136,3 +136,29 @@ def c10():
                         WHERE h.id_perfil = ml.id_perfil
                             AND h.id_titulo = ml.id_titulo)
         ORDER BY p.nome_perfil, ml.data_inclusao;""")
+
+def consulta_param_1(data_inicio):
+    executar("""
+        SELECT u.nome_titular, u.email, pl.nome AS plano
+        FROM USUARIO u
+        JOIN PLANO pl ON pl.id_plano = u.id_plano
+        WHERE u.status_assinatura = 'ATIVA'
+        AND NOT EXISTS (SELECT 1
+                        FROM PERFIL p
+                        JOIN HISTORICO_VISUALIZACAO h ON h.id_perfil = p.id_perfil
+                        WHERE p.id_usuario = u.id_usuario
+                            AND h.data_hora_inicio >= %s)
+        ORDER BY u.nome_titular;
+    """, (data_inicio,))
+
+
+def consulta_param_2(ano_min, ano_max):
+    executar("""
+        SELECT t.nome AS titulo, t.ano_lancamento, pl.nome AS plano, COUNT(*) AS sessoes
+        FROM VISUALIZACAO_AGREGADA v
+        JOIN TITULO t ON t.id_titulo = v.id_titulo
+        JOIN PLANO pl ON pl.id_plano = v.id_plano
+        WHERE t.ano_lancamento BETWEEN %s AND %s
+        GROUP BY t.nome, t.ano_lancamento, pl.nome
+        ORDER BY t.ano_lancamento DESC, t.nome, sessoes DESC;
+    """, (ano_min, ano_max))
